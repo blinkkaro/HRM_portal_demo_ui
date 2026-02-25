@@ -1,64 +1,51 @@
-import React from 'react';
 import { useSelector } from 'react-redux';
 
-
 const Leader = () => {
-  const {user} = useSelector(state => state.authSlice);
-  console.log(user)
-  
-  return (
-    <div className="">
-    <section className="section">
-            <div className="card">
-              <div className="card-header d-flex justify-content-between">
-                <h4>Welcome {user?.name}</h4>
-              </div>
-            </div>
+  const { user } = useSelector(state => state.authSlice);
 
-            <div className="card">
-                  <div className="card-body row">
-                    <div className="col-md-3 ">
-                        <img className='img-fluid img-thumbnail' src={user.image} alt="" />
-                    </div>
-                    <div className="col-md-9">
-                       <table className='table'>
-                            <tbody>
-                                <tr>
-                                    <th>Name</th>
-                                    <td>{user.name}</td>
-                                </tr>
-                                <tr>
-                                    <th>Username</th>
-                                    <td>{user.username}</td>
-                                </tr>
-                                <tr>
-                                    <th>Email</th>
-                                    <td>{user.email}</td>
-                                </tr>
-                                <tr>
-                                    <th>Usertype</th>
-                                    <td>{user.type}</td>
-                                </tr>
-                                <tr>
-                                    <th>Status</th>
-                                    <td>{user.status}</td>
-                                </tr>
-                                <tr>
-                                    <th>Mobile</th>
-                                    <td>{user.mobile}</td>
-                                </tr>
-                                <tr>
-                                    <th>Address</th>
-                                    <td>{user.address}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                  </div>
-                </div>   
-    </section>
-  </div>
-  )
-}
+  return (
+    <div className="profile-card">
+      <div className="profile-card-banner"></div>
+      <div className="profile-card-body">
+        <div className="profile-avatar-wrap">
+          <img
+            src={user?.image || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(user?.name || 'User')}
+            alt={user?.name}
+            className="profile-avatar"
+          />
+        </div>
+        <h3 className="profile-name">{user?.name}</h3>
+        <span className="profile-role">{user?.type}</span>
+
+        <div className="profile-meta-grid">
+          <div className="profile-meta-item">
+            <div className="profile-meta-label">Username</div>
+            <div className="profile-meta-value">{user?.username || '—'}</div>
+          </div>
+          <div className="profile-meta-item">
+            <div className="profile-meta-label">Email</div>
+            <div className="profile-meta-value">{user?.email}</div>
+          </div>
+          <div className="profile-meta-item">
+            <div className="profile-meta-label">Mobile</div>
+            <div className="profile-meta-value">{user?.mobile || '—'}</div>
+          </div>
+          <div className="profile-meta-item">
+            <div className="profile-meta-label">Status</div>
+            <div className="profile-meta-value">
+              <span className={`badge-custom ${user?.status === 'Active' ? 'badge-success' : 'badge-neutral'}`}>
+                {user?.status || '—'}
+              </span>
+            </div>
+          </div>
+          <div className="profile-meta-item" style={{ gridColumn: '1 / -1' }}>
+            <div className="profile-meta-label">Address</div>
+            <div className="profile-meta-value">{user?.address || '—'}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default Leader;
